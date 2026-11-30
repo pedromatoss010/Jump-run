@@ -240,10 +240,8 @@ func morrer() -> void:
 	colisao.set_deferred("disabled", true)
 	hitbox.set_deferred("monitoring", false)
 	area_visao.set_deferred("monitoring", false)
-
-	var tween = create_tween()
-	tween.tween_property(visual, "modulate", Color(1, 0, 0, 0), 0.35)
-	await tween.finished
+	tocar("dead")
+	await anim.animation_finished
 	queue_free()
 
 func _on_area_de_visao_body_entered(body: Node2D) -> void:

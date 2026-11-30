@@ -232,3 +232,7 @@ libraries/ = SubResource("AnimationLibrary_i7256")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=15546675]
 position = Vector2(1.5, 2)
 shape = SubResource("RectangleShape2D_wtdmp")
+
+[node name="SensorChao" type="RayCast2D" parent="." unique_id=193545566]
+position = Vector2(-10, 8)
+target_position = Vector2(0, 16)
