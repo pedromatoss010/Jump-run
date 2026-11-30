@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://bbajci7bcwvpj" path="res://scenes/pig.tscn" id="8_hcsxg"]
 [ext_resource type="PackedScene" uid="uid://dq65lhli6k1kw" path="res://scenes/hud.tscn" id="8_m2cw3"]
 [ext_resource type="Script" uid="uid://bttyegwqn08r7" path="res://script/avisoMapa03.gd" id="9_hcsxg"]
+[ext_resource type="PackedScene" uid="uid://30xrxyec23le" path="res://scenes/cannon.tscn" id="9_xqd27"]
+[ext_resource type="PackedScene" uid="uid://uwvlryt2bcy7" path="res://scenes/pig_with_box.tscn" id="10_bn5u4"]
+[ext_resource type="PackedScene" uid="uid://cqntosief3clt" path="res://scenes/pig_hide_box.tscn" id="11_lsd1n"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e1vjo"]
 texture = ExtResource("1_qhiwi")
@@ -799,6 +802,45 @@ position = Vector2(2166, 696)
 [node name="box9" parent="Boxes" unique_id=1422773794 instance=ExtResource("4_ml4w7")]
 position = Vector2(2177, 680)
 
+[node name="box12" parent="Boxes" unique_id=330223938 instance=ExtResource("4_ml4w7")]
+position = Vector2(3188, 440)
+
+[node name="box13" parent="Boxes" unique_id=1654411404 instance=ExtResource("4_ml4w7")]
+position = Vector2(3208, 440)
+
+[node name="box14" parent="Boxes" unique_id=1269791841 instance=ExtResource("4_ml4w7")]
+position = Vector2(3229, 440)
+
+[node name="box15" parent="Boxes" unique_id=573544306 instance=ExtResource("4_ml4w7")]
+position = Vector2(3207, 424)
+
+[node name="box16" parent="Boxes" unique_id=768241953 instance=ExtResource("4_ml4w7")]
+position = Vector2(3386, 393)
+
+[node name="box21" parent="Boxes" unique_id=1890208752 instance=ExtResource("4_ml4w7")]
+position = Vector2(3407, 393)
+
+[node name="box22" parent="Boxes" unique_id=1328697407 instance=ExtResource("4_ml4w7")]
+position = Vector2(3407, 409)
+
+[node name="box23" parent="Boxes" unique_id=74212635 instance=ExtResource("4_ml4w7")]
+position = Vector2(3407, 426)
+
+[node name="box24" parent="Boxes" unique_id=1437594671 instance=ExtResource("4_ml4w7")]
+position = Vector2(3407, 442)
+
+[node name="box17" parent="Boxes" unique_id=513575294 instance=ExtResource("4_ml4w7")]
+position = Vector2(3386, 409)
+
+[node name="box18" parent="Boxes" unique_id=490945744 instance=ExtResource("4_ml4w7")]
+position = Vector2(3386, 425)
+
+[node name="box19" parent="Boxes" unique_id=193610491 instance=ExtResource("4_ml4w7")]
+position = Vector2(3386, 441)
+
+[node name="box20" parent="Boxes" unique_id=1344148612 instance=ExtResource("4_ml4w7")]
+position = Vector2(3386, 441)
+
 [node name="porta" parent="." unique_id=1363290500 instance=ExtResource("6_url4w")]
 position = Vector2(4124, 286)
 
@@ -809,11 +851,53 @@ position = Vector2(4124, 286)
 [node name="pig" parent="Inimigos" unique_id=1833131863 instance=ExtResource("8_hcsxg")]
 position = Vector2(408, 625)
 
+[node name="cannon" parent="Inimigos" unique_id=1461453291 instance=ExtResource("9_xqd27")]
+position = Vector2(1501, 453)
+
+[node name="cannon2" parent="Inimigos" unique_id=669118484 instance=ExtResource("9_xqd27")]
+position = Vector2(1513, 597)
+
 [node name="pig2" parent="Inimigos" unique_id=1236710551 instance=ExtResource("8_hcsxg")]
 position = Vector2(732, 587)
 
 [node name="pig3" parent="Inimigos" unique_id=1808033278 instance=ExtResource("8_hcsxg")]
 position = Vector2(990, 589)
+
+[node name="pig4" parent="Inimigos" unique_id=940173575 instance=ExtResource("8_hcsxg")]
+position = Vector2(1346, 592)
+
+[node name="pig5" parent="Inimigos" unique_id=758579097 instance=ExtResource("8_hcsxg")]
+position = Vector2(1805, 688)
+
+[node name="pig6" parent="Inimigos" unique_id=1893040305 instance=ExtResource("8_hcsxg")]
+position = Vector2(1941, 575)
+
+[node name="pig7" parent="Inimigos" unique_id=1744532812 instance=ExtResource("8_hcsxg")]
+position = Vector2(2087, 688)
+
+[node name="pig8" parent="Inimigos" unique_id=1818476691 instance=ExtResource("8_hcsxg")]
+position = Vector2(2997, 435)
+
+[node name="pig9" parent="Inimigos" unique_id=544615211 instance=ExtResource("8_hcsxg")]
+position = Vector2(3447, 434)
+
+[node name="PigWithBox" parent="Inimigos" unique_id=234327731 instance=ExtResource("10_bn5u4")]
+position = Vector2(1341, 447)
+
+[node name="PigWithBox2" parent="Inimigos" unique_id=1603018722 instance=ExtResource("10_bn5u4")]
+position = Vector2(2556, 305)
+
+[node name="PigWithBox3" parent="Inimigos" unique_id=1593878 instance=ExtResource("10_bn5u4")]
+position = Vector2(2860, 273)
+
+[node name="pigHideBox" parent="Inimigos" unique_id=1549962838 instance=ExtResource("11_lsd1n")]
+position = Vector2(2496, 438)
+
+[node name="pigHideBox2" parent="Inimigos" unique_id=1724085349 instance=ExtResource("11_lsd1n")]
+position = Vector2(2771, 438)
+
+[node name="pigHideBox3" parent="Inimigos" unique_id=2137240748 instance=ExtResource("11_lsd1n")]
+position = Vector2(2819, 630)
 
 [node name="Aviso" type="Area2D" parent="." unique_id=767378562]
 position = Vector2(1048, 728)
