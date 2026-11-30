@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if player == null or not is_instance_valid(player):
-		player = get_tree().get_first_node_in_group("player")
+		player = get_tree().get_first_node_in_group("Player")
 
 	match estado:
 		Estado.VIGIANDO:

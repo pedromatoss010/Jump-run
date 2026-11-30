@@ -13,5 +13,4 @@ script = ExtResource("1_tqdv6")
 texture = ExtResource("2_jlhnd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=972282079]
-position = Vector2(7, 5)
 shape = SubResource("CircleShape2D_csbd0")

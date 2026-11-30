@@ -7,8 +7,8 @@ extends StaticBody2D
 @export var seguir_jogador: bool = true
 @export var direcao: int = -1
 
-@export var intervalo_tiro: float = 2.5
-@export var distancia_visao: float = 320.0
+@export var intervalo_tiro: float = 2
+@export var distancia_visao: float = 360.0
 @export var sempre_atirar: bool = false
 @export var cena_bala: PackedScene = preload("res://scenes/cannon_ball.tscn")
 
@@ -31,12 +31,16 @@ func _process(_delta: float) -> void:
 		return
 
 	if player == null or not is_instance_valid(player):
-		player = get_tree().get_first_node_in_group("player")
+		player = get_tree().get_first_node_in_group("Player")
+		if player == null:
+			player = get_tree().get_first_node_in_group("player")
 		return
 
 	if seguir_jogador and is_instance_valid(player):
 		var dist_x = player.global_position.x - global_position.x
-		if abs(dist_x) > 10.0:
+		var dist_y = abs(player.global_position.y - global_position.y)
+		# Só vira na horizontal se o jogador estiver no mesmo nível (mesma faixa horizontal)
+		if dist_y <= 60.0 and abs(dist_x) > 10.0:
 			direcao = 1 if dist_x > 0 else -1
 			atualizar_orientacao()
 
@@ -58,7 +62,13 @@ func deve_atirar() -> bool:
 		return true
 	if not is_instance_valid(player):
 		return false
-	return global_position.distance_to(player.global_position) <= distancia_visao
+	
+	var dist_x = player.global_position.x - global_position.x
+	var dist_y = abs(player.global_position.y - global_position.y)
+	var de_frente = (direcao == 1 and dist_x > 0) or (direcao == -1 and dist_x < 0)
+	
+	# Só atira estritamente na horizontal: player no mesmo nível e na frente do canhão
+	return abs(dist_x) <= distancia_visao and dist_y <= 60.0 and de_frente
 
 func disparar() -> void:
 	if destruido:
@@ -73,7 +83,7 @@ func disparar() -> void:
 
 	if cena_bala:
 		var bala = cena_bala.instantiate()
-		var offset_boca = Vector2(direcao * 18, -2)
+		var offset_boca = Vector2(direcao * 20, -2)
 		bala.global_position = global_position + offset_boca
 		bala.direcao = direcao
 		get_tree().current_scene.add_child(bala)

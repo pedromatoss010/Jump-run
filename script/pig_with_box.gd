@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 enum Estado { PATRULHANDO, ARREMESSANDO, MORTO }
-
+@export var alcance_visao_x: float = 380.0
+@export var alcance_visao_y: float = 300.0
 @export var vel_patrulha: float = 35.0
 @export var alcance_visao: float = 240.0 # Alcance maior para avistar o player
 @export var vida: int = 2
@@ -37,6 +38,8 @@ func _physics_process(delta: float) -> void:
 
 	if player == null or not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player")
+		if player == null:
+			player = get_tree().get_first_node_in_group("Player")
 
 	match estado:
 		Estado.PATRULHANDO:
@@ -66,12 +69,9 @@ func patrulhar() -> void:
 func verificar_jogador() -> void:
 	if not is_instance_valid(player):
 		return
-
 	var dist_x = player.global_position.x - global_position.x
 	var dist_y = abs(player.global_position.y - global_position.y)
-
-	# Se o jogador estiver no alcance horizontal e numa altura próxima
-	if abs(dist_x) <= alcance_visao and dist_y < 100.0:
+	if abs(dist_x) <= alcance_visao_x and dist_y <= alcance_visao_y:
 		atualizar_orientacao(sign(dist_x))
 		arremessar_e_virar_porco_comum()
 

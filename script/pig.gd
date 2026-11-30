@@ -1,10 +1,10 @@
 extends CharacterBody2D
 
 @export var vel_patrulha: float = 40.0
-@export var vel_ataque: float = 90.0
+@export var vel_ataque: float = 100.0
 @export var vida: int = 3
 @export var cooldown_ataque: float = 0.5
-@export var distancia_ataque: float = 20.0
+@export var distancia_ataque: float = 25.0
 @export var alcance_vertical_ataque: float = 40.0
 @export var limite_altura_visao: float = 60.0
 @export var tempo_impacto: float = 0.2        # Momento do golpe dentro da animação "attack"
