@@ -1,10 +1,13 @@
 extends Control
 
+const MUSICA_JOGO: AudioStream = preload("res://Assets/sounds/music/tunetank-medieval-happy-music-412790.mp3")
+
 @onready var btn_start: Button = $BtnStart
 @onready var btn_commands: Button = $BtnCommands
 @onready var btn_story: Button = $BtnHistory
 
 func _ready() -> void:
+	# AudioManager.tocar_musica(MUSICA_JOGO)
 	btn_start.pressed.connect(_on_start_pressed)
 	btn_commands.pressed.connect(_on_commands_pressed)
 	btn_story.pressed.connect(_on_story_pressed)

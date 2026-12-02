@@ -26,6 +26,7 @@ var is_attacking: bool = false
 var is_hit: bool = false
 var controle_travado: bool = false
 var invulneravel: bool = false
+var alvos_atingidos: Array[Node] = []
 
 func _ready() -> void:
 	add_to_group("player")
@@ -110,26 +111,29 @@ func attack() -> void:
 		return
 
 	is_attacking = true
+	alvos_atingidos.clear()
 	play_animation("attack")
 	AudioManager.tocar_sfx(som_atacar, -18.0)
-	hitbox_ataque.disabled = false
 
-	# Aplica dano imediatamente em quem já estiver na área
-	causar_dano_nos_alvos()
-
-	await animation_player.animation_finished
+	# A própria animação "attack" liga a hitbox no frame do impacto (0.11s)
+	var anim_terminada = await animation_player.animation_finished
+	if anim_terminada != "attack" or not is_attacking:
+		return
 
 	hitbox_ataque.disabled = true
 	is_attacking = false
+	alvos_atingidos.clear()
 
-func causar_dano_nos_alvos() -> void:
-	for body in area_ataque.get_overlapping_bodies():
-		if body != self and body.has_method("tomar_dano"):
-			body.tomar_dano(1)
-			
-func _on_hitbox_ataque_body_entered(body: Node2D) -> void:
-	if body != self and is_attacking and body.has_method("tomar_dano"):
+func causar_dano_em(body: Node2D) -> void:
+	if body == self or body in alvos_atingidos:
+		return
+	if body.has_method("tomar_dano"):
+		alvos_atingidos.append(body)
 		body.tomar_dano(1)
+
+func _on_hitbox_ataque_body_entered(body: Node2D) -> void:
+	if is_attacking:
+		causar_dano_em(body)
 			
 func tomar_dano(dano_recebido: int) -> void:
 	if is_dead or invulneravel or controle_travado:

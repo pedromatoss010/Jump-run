@@ -12,6 +12,7 @@ var cena_origem: String = "res://scenes/mainMenu.tscn"
 
 func resetar_status() -> void:
 	vida_atual = max_vida
+	total_diamantes = 0
 
 func alterar_vida(valor: int) -> void:
 	vida_atual = clamp(valor, 0, max_vida)

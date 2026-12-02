@@ -198,7 +198,7 @@ func _on_hit_box_inimigo_body_entered(body: Node2D) -> void:
 	player = body
 	estado = Estado.ATACANDO
 	atualizar_orientacao(int(sign(body.global_position.x - global_position.x)))
-	iniciar_ataque()
+	call_deferred("iniciar_ataque")
 
 func tomar_dano(dano_recebido: int) -> void:
 	if estado == Estado.MORTO or invulneravel_restante > 0.0:
